@@ -29,7 +29,7 @@ export const product = {
   description: "وصف مختصر للمنتج. هنا، أبرز أهم المميزات والخصائص بشكل جذاب.",
   image: "", // Main image path/URL, e.g. /images/product-main.webp
   images: [] as string[], // Optional additional image paths/URLs
-  price: 0, // Replace with the actual selling price; 0 = price not set yet
+  price: 1, // TEMPORARY test price — replace with the real selling price before going live
   previousPrice: null as number | null, // Keep null unless a real previous price exists
   colors: [] as ProductColor[], // Hide the selector automatically when empty or single
   sizes: [] as string[], // Hide the selector automatically when empty
