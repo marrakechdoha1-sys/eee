@@ -48,6 +48,10 @@ Orders are inserted into `public.orders`. View them in Supabase Dashboard → Ta
 
 For a production store, add server-side spam protection/rate limiting (e.g. a Supabase Edge Function + CAPTCHA), verify prices on the server rather than trusting browser-submitted totals, and configure backups/retention. Do not advertise payment methods, COD, delivery times, guarantees, or contact channels until confirmed.
 
+## First-time setup
+
+See [SETUP.md](./SETUP.md) for the exact steps to connect Supabase in Vercel, test that orders are saved, and optionally enable email alerts via `supabase/functions/notify-order`.
+
 ## Deploy
 
 Deploy the Vite project to Vercel, Netlify, or another static host. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as build environment variables. Add your final domain to Supabase Auth/API allowed origins if you later enable related features.
