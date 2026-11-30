@@ -1,37 +1,44 @@
-// Edit this file to replace the product without changing page components.
+// Edit this file to change the store and the single featured product.
+// The layout never changes: all visible product/store details come from here.
+
+export type ProductColor = { name: string; hex: string };
+
 export const store = {
   name: "MOHIM STORE",
-  arabicName: "مهم ستور",
+  arabicName: "مهم",
   currency: "د.م.",
+  aboutText: "متجر مغربي يركّز على منتج واحد اختاره بعناية، مع تجربة طلب واضحة وبسيطة.",
   contactPhone: "", // Example: +212 6XX XX XX XX
   whatsappNumber: "", // Digits only, international format e.g. 2126XXXXXXXX
+  contactEmail: "",
   instagramUrl: "",
+  tiktokUrl: "",
   facebookUrl: "",
+  youtubeUrl: "",
+  developerUrl: "", // Link used by the "برمجية" footer item
   deliveryFee: null as number | null, // Set a number when confirmed; null = not specified
+  trustCards: [
+    { icon: "headset", title: "دعم فني سريع", description: "تواصل معنا لأي استفسار عن المنتج." },
+    { icon: "shield", title: "دفع آمن سريع", description: "تُستخدم بياناتك لمعالجة طلبك فقط." },
+    { icon: "truck", title: "شحن سريع", description: "تُحدَّد تفاصيل الشحن حسب مدينتك." },
+  ],
 };
 
 export const product = {
   name: "اسم المنتج هنا",
-  price: 0, // Replace with the actual selling price in MAD
+  description: "وصف مختصر للمنتج. هنا، أبرز أهم المميزات والخصائص بشكل جذاب.",
+  image: "", // Main image path/URL, e.g. /images/product-main.webp
+  images: [] as string[], // Optional additional image paths/URLs
+  price: 0, // Replace with the actual selling price; 0 = price not set yet
   previousPrice: null as number | null, // Keep null unless a real previous price exists
-  description: "اكتب هنا وصفاً قصيراً وواضحاً يشرح الفائدة الأساسية للمنتج.",
-  heroImage: "", // Add image path, e.g. /images/product-main.webp
-  gallery: ["", "", ""], // Add up to 3 image paths in /public/images
-  benefits: [
-    { title: "الفائدة الأولى", description: "أضف شرحاً مختصراً وحقيقياً لهذه الفائدة." },
-    { title: "الفائدة الثانية", description: "أضف شرحاً مختصراً وحقيقياً لهذه الفائدة." },
-    { title: "الفائدة الثالثة", description: "أضف شرحاً مختصراً وحقيقياً لهذه الفائدة." },
-    { title: "الفائدة الرابعة", description: "يمكنك حذف هذه البطاقة إذا لم تكن ضرورية." }
-  ],
-  specifications: [
-    { label: "المواصفة الأولى", value: "أضف التفاصيل المؤكدة" },
-    { label: "المواصفة الثانية", value: "أضف التفاصيل المؤكدة" },
-    { label: "المواصفة الثالثة", value: "أضف التفاصيل المؤكدة" }
-  ],
+  colors: [] as ProductColor[], // Hide the selector automatically when empty or single
+  sizes: [] as string[], // Hide the selector automatically when empty
+  available: true,
+  orderButtonText: "اطلب الآن",
   faqs: [
-    { question: "كيف يمكنني الطلب؟", answer: "املأ نموذج الطلب في أسفل الصفحة، وسنتواصل معك لتأكيد التفاصيل بعد ربط وسيلة التواصل." },
+    { question: "كيف يمكنني الطلب؟", answer: "اضغط على زر الطلب، ثم أدخل بياناتك وسنتواصل معك لتأكيد التفاصيل." },
     { question: "هل يمكنني الدفع عند الاستلام؟", answer: "عدّل هذه الإجابة حسب طريقة الدفع المتاحة فعلياً في متجرك." },
     { question: "كم يستغرق التوصيل؟", answer: "أضف مدة التوصيل المؤكدة حسب المدينة وشركة التوصيل." },
-    { question: "كيف يمكنني التواصل معكم؟", answer: "أضف رقم الهاتف أو واتساب أو روابط التواصل الاجتماعي في ملف الإعدادات." }
-  ]
+    { question: "كيف يمكنني التواصل معكم؟", answer: "أضف رقم الهاتف أو البريد أو روابط التواصل في ملف الإعدادات." },
+  ],
 };
