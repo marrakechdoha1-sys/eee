@@ -27,7 +27,7 @@ export const store = {
 export const product = {
   name: "اسم المنتج هنا",
   description: "وصف مختصر للمنتج. هنا، أبرز أهم المميزات والخصائص بشكل جذاب.",
-  image: "", // Main image path/URL, e.g. /images/product-main.webp
+  image: "/images/product-main.jpeg", // Main product image
   images: [] as string[], // Optional additional image paths/URLs
   price: 1, // TEMPORARY test price — replace with the real selling price before going live
   previousPrice: null as number | null, // Keep null unless a real previous price exists
