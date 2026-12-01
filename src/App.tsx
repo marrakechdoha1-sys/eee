@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  ChevronDown, Facebook, Headset, Instagram, Menu,
+  CheckCircle2, ChevronDown, Facebook, Headset, Instagram, Menu,
   ShieldCheck, ShoppingBag, Truck, X, Youtube,
 } from "lucide-react";
 import { product, store, type ProductColor } from "./config/product";
@@ -75,6 +75,7 @@ export default function App() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const [successNotice, setSuccessNotice] = useState("");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const total = useMemo(() => form.quantity * product.price + (store.deliveryFee ?? 0), [form.quantity]);
@@ -95,10 +96,17 @@ export default function App() {
     };
   }, [orderOpen]);
 
+  useEffect(() => {
+    if (!successNotice) return;
+    const timer = window.setTimeout(() => setSuccessNotice(""), 7000);
+    return () => window.clearTimeout(timer);
+  }, [successNotice]);
+
   const openOrder = () => {
     setMenuOpen(false);
     setStatus("idle");
     setServerMessage("");
+    setSuccessNotice("");
     setOrderOpen(true);
   };
 
@@ -148,8 +156,9 @@ export default function App() {
       setServerMessage("تعذر حفظ الطلب. لم يتم تأكيده. يرجى المحاولة لاحقاً أو التواصل مع المتجر.");
     } else {
       setStatus("success");
-      setServerMessage("تم حفظ طلبك بنجاح. سيتواصل معك المتجر لتأكيد التفاصيل.");
       setForm(initialForm);
+      setOrderOpen(false);
+      setSuccessNotice("تم تأكيد طلبك. سيتواصل معك فريقنا قريباً.");
     }
   };
 
@@ -426,6 +435,19 @@ export default function App() {
               <small className="form-privacy">بالضغط على تأكيد الطلب، أنت توافق على أن يتواصل معك المتجر بخصوص طلبك.</small>
             </form>
           </div>
+        </div>
+      )}
+
+      {successNotice && (
+        <div className="success-toast" role="status" aria-live="polite">
+          <CheckCircle2 size={26} strokeWidth={2} />
+          <div>
+            <b>تم تأكيد الطلب</b>
+            <span>{successNotice}</span>
+          </div>
+          <button className="toast-close" onClick={() => setSuccessNotice("")} aria-label="إغلاق الرسالة">
+            <X size={17} />
+          </button>
         </div>
       )}
     </div>
