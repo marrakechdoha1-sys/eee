@@ -9,6 +9,13 @@ import { isBackendConfigured, supabase } from "./lib/supabase";
 type OrderForm = { name: string; phone: string; city: string; address: string; quantity: number };
 const initialForm: OrderForm = { name: "", phone: "", city: "", address: "", quantity: 1 };
 
+const MOROCCO_CITIES = [
+  "الدار البيضاء", "الرباط", "مراكش", "فاس", "طنجة", "أكادير", "مكناس", "وجدة", "القنيطرة", "تطوان",
+  "آسفي", "الجديدة", "المحمدية", "بني ملال", "الناظور", "الخميسات", "سطات", "تازة", "العيون", "الداخلة",
+  "برشيد", "خريبكة", "القصر الكبير", "العرائش", "كلميم", "ورزازات", "تارودانت", "الفقيه بن صالح", "سلا", "تمارة",
+  "الصويرة", "الحسيمة", "بركان", "تاوريرت", "سيدي قاسم", "سيدي سليمان", "إنزكان", "أيت ملول", "تيزنيت", "صفرو",
+];
+
 const productImages = [product.image, ...product.images].filter(Boolean);
 
 function money(amount: number) {
@@ -400,7 +407,10 @@ export default function App() {
               </label>
               <label className="form-field">
                 <span>المدينة</span>
-                <input value={form.city} onChange={(e) => update("city", e.target.value)} placeholder="الدار البيضاء" autoComplete="address-level2" />
+                <select value={form.city} onChange={(e) => update("city", e.target.value)}>
+                  <option value="">اختر المدينة</option>
+                  {MOROCCO_CITIES.map((city) => <option key={city} value={city}>{city}</option>)}
+                </select>
                 {errors.city && <small className="error">{errors.city}</small>}
               </label>
               <label className="form-field">
