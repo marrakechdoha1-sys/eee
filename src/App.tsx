@@ -210,6 +210,11 @@ export default function App() {
               <span className="product-kicker">{store.name} · {store.arabicName}</span>
               <h1 className="product-title">{product.name}</h1>
               <p className="product-description">{product.description}</p>
+              {product.features.length > 0 && (
+                <ul className="feature-list">
+                  {product.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+              )}
 
               {showColors && (
                 <fieldset className="option-group">
