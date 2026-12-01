@@ -36,7 +36,7 @@ export const product = {
   ],
   image: "/images/product-main.jpeg", // Main product image
   images: [] as string[], // Optional additional image paths/URLs
-  price: 120, // Selling price in Moroccan dirhams
+  price: 149, // Selling price in Moroccan dirhams
   previousPrice: null as number | null, // Keep null unless a real previous price exists
   colors: [] as ProductColor[], // Hide the selector automatically when empty or single
   sizes: [] as string[], // Hide the selector automatically when empty
