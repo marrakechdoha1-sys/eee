@@ -16,6 +16,10 @@ create table if not exists public.orders (
 
 alter table public.orders enable row level security;
 
+-- Required table-level permission for the public insert policy to work.
+grant usage on schema public to anon, authenticated;
+grant insert on public.orders to anon, authenticated;
+
 -- Customers can submit an order. They cannot read, update or delete orders.
 drop policy if exists "Public can submit orders" on public.orders;
 create policy "Public can submit orders"
