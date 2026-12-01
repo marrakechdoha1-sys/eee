@@ -195,13 +195,13 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   place-items: center;
   overflow: hidden;
-  padding: 14px;
+  padding: 8px;
 }
 
 .product-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .product-placeholder {
@@ -786,7 +786,7 @@ a { color: inherit; text-decoration: none; }
     gap: 56px;
   }
   .product-media { max-width: none; }
-  .product-frame { padding: 24px; }
+  .product-frame { padding: 12px; }
   .product-description { max-width: 46ch; }
 
   .trust-section { padding: 0 0 56px; }
