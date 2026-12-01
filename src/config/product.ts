@@ -4,7 +4,7 @@
 export type ProductColor = { name: string; hex: string };
 
 export const store = {
-  name: "MOHIM STORE",
+  name: "mohima_store.com",
   arabicName: "مهم",
   currency: "د.م.",
   aboutText: "متجر مغربي يركّز على منتج واحد اختاره بعناية، مع تجربة طلب واضحة وبسيطة.",
